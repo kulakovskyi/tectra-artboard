@@ -1,0 +1,16 @@
+name: Idea
+description: A new chapter, panel, effect or anything else for the artboard.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What the artboard should do and why.
+    validations:
+      required: true
+  - type: textarea
+    id: kit
+    attributes:
+      label: Which part of tectra does it show off?
+      description: Optional — districts work best when they demonstrate a package or component.

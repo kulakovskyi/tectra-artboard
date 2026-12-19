@@ -1,0 +1,11 @@
+{
+  "name": "tectra-artboard",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": "./dist/apps/artboard/browser",
+    "not_found_handling": "single-page-application",
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "artboard.tectra-ng.com", "custom_domain": true }],
+}

@@ -1,0 +1,9 @@
+{
+  "name": "artboard-engine-mascot",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/artboard-engine/mascot/src",
+  "prefix": "art",
+  "projectType": "library",
+  "tags": ["type:util", "scope:artboard"],
+  "targets": {}
+}

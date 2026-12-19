@@ -1,0 +1,92 @@
+{
+  "name": "artboard",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "art",
+  "sourceRoot": "apps/artboard/src",
+  "tags": ["type:app", "scope:artboard"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/artboard",
+        "index": "apps/artboard/src/index.html",
+        "browser": "apps/artboard/src/main.ts",
+        "tsConfig": "apps/artboard/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/artboard/public"
+          },
+          {
+            "glob": "*.txt",
+            "input": "licenses",
+            "output": "licenses"
+          }
+        ],
+        "styles": [
+          "node_modules/@fontsource/big-shoulders-display/700.css",
+          "node_modules/@fontsource/big-shoulders-display/800.css",
+          "node_modules/@fontsource/big-shoulders-display/900.css",
+          "node_modules/@fontsource/jetbrains-mono/400.css",
+          "node_modules/@fontsource/jetbrains-mono/500.css",
+          "node_modules/@fontsource-variable/inter/index.css",
+          "node_modules/@fontsource/instrument-serif/400.css",
+          "node_modules/@fontsource/instrument-serif/400-italic.css",
+          "node_modules/@fontsource/caveat/700.css",
+          "apps/artboard/src/styles.scss"
+        ],
+        "scripts": []
+      },
+      "configurations": {
+        "production": {
+          "fileReplacements": [
+            {
+              "replace": "apps/artboard/src/environments/environment.ts",
+              "with": "apps/artboard/src/environments/environment.prod.ts"
+            }
+          ],
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1.5mb",
+              "maximumError": "3mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "16kb",
+              "maximumError": "24kb"
+            }
+          ],
+          "outputHashing": "all",
+          "sourceMap": false
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "artboard:build:production"
+        },
+        "development": {
+          "buildTarget": "artboard:build:development"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4720,
+        "host": "127.0.0.1"
+      }
+    }
+  }
+}

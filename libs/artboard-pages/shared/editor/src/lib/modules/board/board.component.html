@@ -1,0 +1,43 @@
+<p class="board__label" aria-hidden="true">
+  <span class="board__hash">#</span> {{ chapter().index }} {{ chapter().label }}
+  <span class="board__size">· {{ state.boardWidth() }} × {{ height() }}</span>
+</p>
+<ng-content select="[boardFloat]" />
+<div class="board__body">
+  <div class="board__content" data-artboard #content>
+    <ng-content />
+    <art-selection-box [chapter]="chapter().id" />
+  </div>
+  @if (index() === 0 && progressive() < 1) {
+    <div class="draft draft--hello" aria-hidden="true">
+      <div class="draft__nav"><b>tectra</b><span>GitHub</span><span>Docs</span></div>
+      <span class="draft__kicker">● Open source, free forever</span>
+      <p class="draft__title">Buttons are easy.<br />Feeling right isn't.</p>
+      <p class="draft__lead">Hi, this is tectra — an Angular UI kit.</p>
+      <span class="draft__button">Say hello</span>
+      <div class="draft__image">
+        <svg viewBox="0 0 24 24" width="48" height="48"><path d="M4 6h16v12H4zM4 15l5-5 4 4 3-3 4 4M15 9.5a1.5 1.5 0 1 0 0 .01" /></svg>
+      </div>
+      <i class="draft__slot" [style.left]="origin().x * 100 + '%'" [style.top]="origin().y * 100 + '%'"></i>
+      <span class="draft__scroll">Scroll to add taste ↓</span>
+    </div>
+    <div class="board__ring board__ring--live" aria-hidden="true"></div>
+  }
+  @if (index() > 0) {
+    <div class="draft" aria-hidden="true">
+      <span class="draft__kicker">{{ chapter().draft.kicker }}</span>
+      <p class="draft__title">{{ chapter().draft.title }}</p>
+      <p class="draft__lead">{{ chapter().draft.lead }}</p>
+      <div class="draft__cards">
+        @for (card of chapter().draft.cards; track card) {
+          <div class="draft__card">
+            <i></i><b>{{ card }}</b
+            ><s></s><s></s>
+          </div>
+        }
+      </div>
+      <span class="draft__button">{{ chapter().draft.button }}</span>
+    </div>
+    <div class="board__ring" aria-hidden="true"></div>
+  }
+</div>

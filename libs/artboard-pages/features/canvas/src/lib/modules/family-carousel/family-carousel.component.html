@@ -1,0 +1,45 @@
+<div class="carousel__track">
+  @for (slide of slides; track slide.id; let i = $index) {
+    <article class="slide" [class.slide--current]="current() === i" [attr.aria-hidden]="current() === i ? null : 'true'">
+      <span class="slide__ghost" aria-hidden="true">{{ slide.name }}</span>
+      <div class="slide__demo">
+        @switch (slide.id) {
+          @case ('forms') {
+            <input txInput placeholder="Project name" aria-label="Project name" />
+            <tx-input-number placeholder="Seats" [min]="1" ariaLabel="Seats" [showButtons]="true" />
+            <tx-toggle-switch label="Send me updates" [ngModel]="true" />
+            <button txButton label="Create project" fluid></button>
+          }
+          @case ('data') {
+            <div class="slide__stat">
+              <span>Weekly installs</span><strong>4,812</strong><tx-tag value="+18%" severity="success" size="small" />
+            </div>
+            <tx-sparkline [values]="trend" tone="primary" ariaLabel="Installs went up 18% this week" />
+          }
+          @case ('feedback') {
+            <tx-message severity="success" text="Theme saved. Everyone sees it now." />
+            <tx-progress-bar [value]="64" />
+            <div class="slide__row"><tx-progress-spinner size="small" /> <tx-rating [ngModel]="5" ariaLabel="Rating" /></div>
+          }
+          @default {
+            <tx-mascot state="dancing" [size]="140" label="The mascot dancing" />
+          }
+        }
+      </div>
+      <div class="slide__copy">
+        <h3 class="slide__title">{{ slide.title }}</h3>
+        <p class="slide__text">{{ slide.text }}</p>
+        <dl class="slide__meta">
+          <dt>Components</dt>
+          <dd>{{ slide.count }}</dd>
+          <dt>Includes</dt>
+          <dd>{{ slide.includes }}</dd>
+        </dl>
+      </div>
+    </article>
+  }
+</div>
+<div class="carousel__line" aria-hidden="true">
+  <span class="carousel__count">{{ current() + 1 }} / {{ slides.length }} · {{ slides[current()].name }}</span>
+  <i class="carousel__rail"><b class="carousel__dot"></b></i>
+</div>

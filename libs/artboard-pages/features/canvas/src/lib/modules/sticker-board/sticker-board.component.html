@@ -1,0 +1,35 @@
+<div class="board__grid" aria-hidden="true">
+  @for (cell of cells(); track cell) {
+    <i class="board__cell"></i>
+  }
+</div>
+@for (sticker of stickers(); track sticker.id; let i = $index) {
+  <article
+    class="sticker"
+    [class.sticker--landed]="landed()[sticker.id]"
+    [class.sticker--dragging]="dragging() === sticker.id"
+    [attr.data-shape]="sticker.shape"
+    [style.--n]="i"
+    [style.--col]="sticker.col"
+    [style.--row]="sticker.row"
+    [style.--rot]="sticker.rotate + 'deg'"
+    [style.--fx]="sticker.from[0] + '%'"
+    [style.--fy]="sticker.from[1] + '%'"
+    [style.--dx]="(offsets()[sticker.id]?.x ?? 0) + 'px'"
+    [style.--dy]="(offsets()[sticker.id]?.y ?? 0) + 'px'"
+    [style.background]="sticker.fill"
+    [style.color]="sticker.ink"
+    (pointerdown)="grab($event, sticker)"
+  >
+    @if (sticker.shape === 'card') {
+      <span class="sticker__top">
+        <strong class="sticker__big">{{ sticker.big }}</strong>
+        <span class="sticker__badge">{{ sticker.badge }}</span>
+      </span>
+      <strong class="sticker__title">{{ sticker.title }}</strong>
+      <span class="sticker__sub">{{ sticker.sub }}</span>
+    } @else {
+      <strong class="sticker__word">{{ sticker.title }}</strong>
+    }
+  </article>
+}

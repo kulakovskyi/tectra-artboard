@@ -1,0 +1,5 @@
+<svg class="pen__canvas">
+  @for (stroke of strokes(); track stroke.id) {
+    <path class="pen__stroke" [class.pen__stroke--fading]="stroke.fading" [attr.d]="stroke.path" />
+  }
+</svg>

@@ -1,0 +1,81 @@
+<header class="insp__top">
+  <tx-avatar-group>
+    <tx-avatar name="You" tone="orange" size="small" />
+    <tx-avatar name="Moss" tone="purple" size="small" />
+  </tx-avatar-group>
+  <a txButton size="small" [href]="docsUrl" target="_blank" rel="noopener" label="Get started"></a>
+</header>
+
+<div class="insp__bar">
+  <span class="insp__tab">Design</span>
+  <span class="insp__zoom">{{ zoom() }}%</span>
+</div>
+
+<div class="insp__layer" aria-live="polite">
+  <tx-icon [name]="state.inspected().icon" />
+  <strong>{{ state.inspected().label }}</strong>
+  <tx-tag [value]="state.inspected().kind" size="small" severity="secondary" />
+</div>
+
+<section class="insp__section" aria-labelledby="insp-position">
+  <h3 class="insp__title" id="insp-position">
+    Position <small>in {{ layerChapter() }}</small>
+  </h3>
+  <div class="insp__grid">
+    @for (item of position(); track item.axis) {
+      <tx-input-number
+        class="insp__field"
+        [ngModel]="item.value"
+        size="small"
+        readonly
+        [useGrouping]="false"
+        [prefix]="item.axis + '  '"
+        [ariaLabel]="item.axis"
+      />
+    }
+  </div>
+</section>
+
+@if (state.inspected().states; as states) {
+  <section class="insp__section" aria-labelledby="insp-state">
+    <h3 class="insp__title" id="insp-state">State</h3>
+    <tx-select-button
+      [options]="states"
+      [value]="state.layerState()"
+      (valueChange)="setLayerState($event)"
+      size="small"
+      fluid
+      [allowEmpty]="false"
+    />
+  </section>
+}
+
+@if (font(); as font) {
+  <section class="insp__section" aria-labelledby="insp-text">
+    <h3 class="insp__title" id="insp-text">Text</h3>
+    <p class="insp__font">
+      <strong>{{ font.family }}</strong><small>{{ font.rest }}</small>
+    </p>
+  </section>
+}
+
+<section class="insp__section" aria-labelledby="insp-fill">
+  <h3 class="insp__title" id="insp-fill">Fill <small>accent of the kit</small></h3>
+  <tx-color-swatches
+    [options]="accents"
+    [ngModel]="state.accent()"
+    (ngModelChange)="setAccent($event)"
+    size="small"
+    ariaLabel="Accent colour"
+  />
+</section>
+
+<section class="insp__section" aria-labelledby="insp-style">
+  <h3 class="insp__title" id="insp-style">Style</h3>
+  <tx-select-button [options]="styles" [value]="state.style()" (valueChange)="setStyle($event)" size="small" fluid [allowEmpty]="false" />
+</section>
+
+<section class="insp__section" aria-labelledby="insp-mode">
+  <h3 class="insp__title" id="insp-mode">Mode</h3>
+  <tx-select-button [options]="modes" [value]="state.mode()" (valueChange)="setMode($event)" size="small" fluid [allowEmpty]="false" />
+</section>

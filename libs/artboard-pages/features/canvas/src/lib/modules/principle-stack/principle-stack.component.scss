@@ -1,0 +1,156 @@
+:host {
+  position: relative;
+  display: block;
+  height: 34rem;
+}
+
+.slot,
+.rule {
+  position: absolute;
+  top: calc(var(--i) * 8.5rem);
+  left: calc(6% + var(--i) * 9%);
+  width: min(36rem, 78%);
+  height: 8rem;
+}
+
+.slot {
+  border: 1.5px dashed color-mix(in srgb, #f5f0e6 30%, transparent);
+  border-radius: 0.75rem;
+  transform: rotate(var(--rot, 0deg));
+}
+
+.rule {
+  display: grid;
+  gap: 0.5rem;
+  align-content: center;
+  padding: 1.25rem 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.55);
+  opacity: 0;
+  transform: translateX(-130%) rotate(-6deg);
+  transition:
+    transform 1.4s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.3s ease;
+}
+
+.rule--in {
+  opacity: 1;
+  transform: rotate(var(--rot));
+}
+
+.rule__title {
+  margin: 0;
+  font: 900 3rem/0.92 var(--art-display);
+  text-transform: uppercase;
+}
+
+.rule__text {
+  margin: 0;
+  font: 500 0.875rem var(--art-sans);
+  opacity: 0.78;
+}
+
+.rule__eyes {
+  position: absolute;
+  top: -0.75rem;
+  right: 16%;
+  display: flex;
+  gap: 0.25rem;
+
+  b {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid #1c1712;
+    border-radius: 50%;
+    background: radial-gradient(circle at 42% 55%, #1c1712 0 30%, #fff 32%);
+    animation: look 3.4s ease-in-out infinite;
+  }
+}
+
+.rule__legs {
+  position: absolute;
+  bottom: -1rem;
+  left: 22%;
+  display: flex;
+  gap: 4rem;
+  height: 1rem;
+
+  b {
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background: #f5f0e6;
+    transform-origin: 50% 0;
+  }
+
+  b::after {
+    content: '';
+    display: block;
+    width: 0.625rem;
+    height: 3px;
+    margin: calc(1rem - 3px) 0 0 -0.2rem;
+    border-radius: 2px;
+    background: #f5f0e6;
+  }
+}
+
+.rule--in .rule__legs b {
+  animation: walk 0.26s ease-in-out 5 alternate;
+}
+
+.rule--in .rule__legs b:last-child {
+  animation-delay: 0.13s;
+}
+
+.rule__outro {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  color: color-mix(in srgb, #f5f0e6 65%, transparent);
+}
+
+@keyframes walk {
+  from {
+    transform: rotate(-26deg);
+  }
+  to {
+    transform: rotate(26deg);
+  }
+}
+
+@keyframes look {
+  0%,
+  40%,
+  100% {
+    background-position: 0 0;
+  }
+  50%,
+  90% {
+    background-position: 3px 0;
+  }
+}
+
+@container (max-width: 700px) {
+  .slot,
+  .rule {
+    left: 2%;
+    width: 96%;
+    padding: 1rem 1.25rem;
+  }
+
+  .rule__title {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rule {
+    transition: opacity 0.3s ease;
+  }
+
+  .rule--in .rule__legs b,
+  .rule__eyes b {
+    animation: none;
+  }
+}

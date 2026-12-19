@@ -1,0 +1,9 @@
+{
+  "name": "artboard-pages-shared-app-core",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/artboard-pages/shared/app-core/src",
+  "prefix": "art",
+  "projectType": "library",
+  "tags": ["type:shared", "scope:artboard"],
+  "targets": {}
+}

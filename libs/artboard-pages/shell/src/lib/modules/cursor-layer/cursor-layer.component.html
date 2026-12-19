@@ -1,0 +1,38 @@
+<div
+  class="cursor"
+  #pointer
+  [class.cursor--hidden]="hidden() || over() === 'text'"
+  [class.cursor--pressed]="pressed()"
+  [attr.data-tool]="glyph()"
+>
+  @switch (glyph()) {
+    @case ('link') {
+      <svg class="cursor__glyph cursor__glyph--link" viewBox="0 0 24 24" width="24" height="24">
+        <path
+          d="M9 11.5V5.2a1.6 1.6 0 0 1 3.2 0v5.3l4.4.9c1.3.3 2.1 1.5 1.9 2.8l-.7 4.4A2.7 2.7 0 0 1 15.1 21h-4.4c-.9 0-1.7-.4-2.2-1.1l-3.3-4.6a1.5 1.5 0 0 1 2.3-1.9L9 15Z"
+        />
+      </svg>
+    }
+    @case ('picker') {
+      <svg class="cursor__glyph cursor__glyph--tool" viewBox="0 0 24 24" width="26" height="26"><path [attr.d]="glyphs.picker" /></svg>
+      <i class="cursor__swatch" [style.background]="swatch()"></i>
+    }
+    @case ('pen') {
+      <svg class="cursor__glyph cursor__glyph--tool" viewBox="0 0 24 24" width="26" height="26"><path [attr.d]="glyphs.pen" /></svg>
+    }
+    @case ('hand') {
+      <svg class="cursor__glyph cursor__glyph--tool cursor__glyph--hand" viewBox="0 0 24 24" width="28" height="28">
+        <path [attr.d]="glyphs.hand" />
+      </svg>
+    }
+    @default {
+      <svg class="cursor__glyph cursor__glyph--arrow" viewBox="0 0 24 24" width="22" height="22"><path [attr.d]="glyphs.select" /></svg>
+    }
+  }
+  <span class="cursor__label" [class.cursor__label--hex]="glyph() === 'picker'">
+    @if (glyph() === 'picker') {
+      <i class="cursor__chip" [style.background]="swatch()"></i>
+    }
+    {{ label() }}
+  </span>
+</div>

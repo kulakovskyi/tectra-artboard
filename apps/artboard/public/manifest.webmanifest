@@ -1,0 +1,16 @@
+{
+  "name": "tectra Artboard",
+  "short_name": "Artboard",
+  "description": "An Angular UI kit with taste, shown as a design editor.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#efe7dc",
+  "theme_color": "#efe7dc",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

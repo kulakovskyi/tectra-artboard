@@ -1,0 +1,101 @@
+:host {
+  position: relative;
+  display: block;
+  color: var(--tx-text-primary);
+}
+
+.editor__world {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--art-world) 55%, var(--art-paper)) 0%, var(--art-world) 70%);
+  transition: background 0.4s ease;
+}
+
+.editor__grid {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--art-dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+}
+
+.editor__stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.editor__stage--panning {
+  transition: none;
+}
+
+.editor__scroll {
+  position: relative;
+  pointer-events: none;
+}
+
+.editor__panel {
+  position: fixed;
+  top: 0.75rem;
+  z-index: 20;
+  max-height: calc(100vh - 1.5rem);
+  overflow: auto;
+  scrollbar-width: none;
+}
+
+.editor__panel--left {
+  left: 0.75rem;
+  width: 15rem;
+}
+
+.editor__panel--right {
+  right: 0.75rem;
+  width: 15.5rem;
+}
+
+.editor__timeline {
+  position: fixed;
+  bottom: 0.75rem;
+  left: 50%;
+  z-index: 20;
+  width: min(31rem, calc(100vw - 1.5rem));
+  transform: translateX(-50%);
+}
+
+:host(.editor--raw) .editor__stage {
+  --art-display: 'Times New Roman', Times, serif;
+  --art-sans: 'Times New Roman', Times, serif;
+  --art-mono: 'Courier New', monospace;
+  filter: grayscale(1);
+}
+
+:host(.editor--raw) .editor__stage :is(*, *::before, *::after) {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  letter-spacing: normal !important;
+}
+
+:host(.editor--finale) :is(.editor__panel, .editor__timeline, art-collab-cursor) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.editor__panel,
+.editor__timeline {
+  transition: opacity 0.4s ease;
+}
+
+@media (max-width: 1099px) {
+  .editor__panel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editor__stage,
+  .editor__world {
+    transition: none;
+  }
+}

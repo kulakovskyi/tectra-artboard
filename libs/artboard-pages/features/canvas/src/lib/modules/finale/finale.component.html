@@ -1,0 +1,21 @@
+<div class="finale__sky" aria-hidden="true"></div>
+<div class="finale__rays" aria-hidden="true"></div>
+<div class="finale__sparks" aria-hidden="true">
+  @for (spark of sparks; track spark) {
+    <i [style.--i]="spark"></i>
+  }
+</div>
+<section class="finale__content" aria-labelledby="finale-title">
+  <span class="finale__kicker">That's the kit</span>
+  <h2 class="finale__title" id="finale-title" aria-label="Okay. Back to work?">
+    @for (letter of title; track letter.index) {
+      <span class="finale__char" [style.--i]="letter.index" aria-hidden="true">{{ letter.char === ' ' ? ' ' : letter.char }}</span>
+    }
+  </h2>
+  <div class="finale__stage" aria-hidden="true"></div>
+  <div class="finale__actions">
+    <button type="button" class="finale__button" (click)="backToTop()">↑ Back to the top</button>
+    <a class="finale__button finale__button--accent" [href]="docsUrl" target="_blank" rel="noopener">Read the docs →</a>
+  </div>
+  <p class="finale__note">tectra · MIT · made in the open</p>
+</section>

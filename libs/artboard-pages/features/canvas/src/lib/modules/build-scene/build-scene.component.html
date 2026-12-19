@@ -1,0 +1,128 @@
+<section class="build" aria-labelledby="build-title">
+  <header class="build__intro" artLayer="build-intro">
+    <span class="build__pill"><i class="build__live"></i> Live build · {{ count() }} / {{ cards.length }}</span>
+    <h2 class="build__title" id="build-title" artLayer="build-title">
+      <art-split-text [lines]="['From skeleton', 'to shipped.']" [reveal]="title()" />
+    </h2>
+    <p class="build__lead">Six cards start as grey skeletons. Scroll, and the kit fills them in one by one.</p>
+  </header>
+
+  <div class="build__grid" artLayer="bento" data-pin="build" data-hold="2">
+    <article class="card card--tall" artLayer="sign-in" [class.card--built]="built()['sign-in']">
+      <div class="card__skeleton" aria-hidden="true">
+        <tx-skeleton width="40%" height="1.5rem" />
+        <tx-skeleton height="2.5rem" />
+        <tx-skeleton height="2.5rem" />
+        <tx-skeleton width="60%" height="1rem" />
+        <tx-skeleton height="2.75rem" />
+      </div>
+      <div class="card__real">
+        <span class="card__label">Sign in</span>
+        <h3 class="card__title">Welcome back</h3>
+        <input txInput type="email" placeholder="you@studio.com" aria-label="Email" autocomplete="off" />
+        <tx-password placeholder="Password" [feedback]="false" toggleMask ariaLabel="Password" />
+        <tx-toggle-switch label="Remember me" size="small" [ngModel]="true" />
+        <button txButton label="Continue" fluid></button>
+      </div>
+    </article>
+
+    <article class="card" artLayer="command" [class.card--built]="built()['command']">
+      <div class="card__skeleton" aria-hidden="true">
+        <tx-skeleton height="2.5rem" />
+        <tx-skeleton [lines]="3" />
+      </div>
+      <div class="card__real">
+        <span class="card__label">Command</span>
+        <input txInput type="search" placeholder="Search components…" aria-label="Search components" />
+        <div class="card__chips">
+          @for (command of commands; track command) {
+            <tx-chip [label]="command" icon="arrow-up-right" />
+          }
+        </div>
+      </div>
+    </article>
+
+    <article class="card" artLayer="switches" [class.card--built]="built()['switches']">
+      <div class="card__skeleton" aria-hidden="true">
+        <tx-skeleton width="70%" height="1.5rem" />
+        <tx-skeleton width="60%" height="1.5rem" />
+        <tx-skeleton width="80%" height="2.25rem" />
+      </div>
+      <div class="card__real">
+        <span class="card__label">Switches</span>
+        <tx-toggle-switch label="Autosave" [ngModel]="true" />
+        <tx-toggle-switch label="Weekly digest" />
+        <tx-select-button [options]="periods" value="Week" size="small" [allowEmpty]="false" />
+      </div>
+    </article>
+
+    <article class="card card--center" artLayer="range" [class.card--built]="built()['range']">
+      <div class="card__skeleton" aria-hidden="true">
+        <tx-skeleton shape="circle" size="6.5rem" />
+        <tx-skeleton height="0.5rem" />
+      </div>
+      <div class="card__real">
+        <span class="card__label">Slider & knob</span>
+        <tx-knob [(value)]="volume" [size]="104" ariaLabel="Volume" />
+        <tx-slider class="card__slider" [ngModel]="volume()" (ngModelChange)="volume.set($event)" ariaLabel="Volume" />
+      </div>
+    </article>
+
+    <article class="card" artLayer="team" [class.card--built]="built()['team']">
+      <div class="card__skeleton" aria-hidden="true">
+        <div class="card__row">
+          @for (person of team; track person.name) {
+            <tx-skeleton shape="circle" size="2.5rem" />
+          }
+        </div>
+        <tx-skeleton width="80%" height="1.5rem" />
+      </div>
+      <div class="card__real">
+        <span class="card__label">Team</span>
+        <tx-avatar-group [max]="4">
+          @for (person of team; track person.name) {
+            <tx-avatar [name]="person.name" [tone]="person.tone" />
+          }
+        </tx-avatar-group>
+        <div class="card__chips">
+          @for (skill of skills; track skill) {
+            <tx-tag [value]="skill" rounded />
+          }
+        </div>
+      </div>
+    </article>
+
+    <article class="card" artLayer="progress" [class.card--built]="built()['progress']">
+      <div class="card__skeleton" aria-hidden="true">
+        <tx-skeleton width="45%" height="3rem" />
+        <tx-skeleton height="0.75rem" />
+        <tx-skeleton width="55%" height="1.25rem" />
+      </div>
+      <div class="card__real">
+        <span class="card__label">Progress</span>
+        <div class="card__row card__row--split">
+          <strong class="card__big">72%</strong>
+          <tx-tag value="On track" severity="success" />
+        </div>
+        <tx-progress-bar [value]="72" />
+        <tx-rating [ngModel]="4" ariaLabel="Rating" />
+      </div>
+    </article>
+
+    <div class="build__peer" aria-hidden="true" [style.transform]="'translate(' + peer().x + 'px,' + peer().y + 'px)'">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 2.5 19.5 9.2 12.4 11.4 10.2 18.6Z" /></svg>
+      <span class="build__peer-name">Moss · {{ peer().label }}</span>
+    </div>
+  </div>
+
+  <div class="build__total" artLayer="running-total">
+    <span class="build__kicker">The running total</span>
+    <h3 class="build__total-title">Ninety pieces <em>add up.</em></h3>
+    <art-sticker-board [stickers]="stickers" [progress]="stickerProgress()" [cols]="4" [rows]="2" data-pin="stickers" data-hold="1.5" />
+  </div>
+
+  <div class="build__families" artLayer="families">
+    <span class="build__kicker">Component families</span>
+    <art-family-carousel [progress]="families()" data-pin="families" data-hold="4" />
+  </div>
+</section>

@@ -1,0 +1,22 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+}
+
+.companion__canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 26.25rem;
+  height: 26.25rem;
+  transform-origin: 50% 50%;
+  transition: opacity 0.9s ease;
+  will-change: transform;
+}
+
+.companion__burst {
+  position: absolute;
+  transform: scale(2.2);
+}

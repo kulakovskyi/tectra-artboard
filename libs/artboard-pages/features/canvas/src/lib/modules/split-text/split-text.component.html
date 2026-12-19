@@ -1,0 +1,11 @@
+@for (line of split(); track $index) {
+  <span class="split__line" aria-hidden="true">
+    @for (word of line.words; track $index) {
+      <span class="split__word">
+        @for (letter of word.chars; track letter.index) {
+          <span class="split__char" [style.--i]="letter.index">{{ letter.char }}</span>
+        }
+      </span>
+    }
+  </span>
+}

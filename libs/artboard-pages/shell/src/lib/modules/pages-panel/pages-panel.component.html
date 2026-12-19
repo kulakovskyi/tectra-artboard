@@ -1,0 +1,36 @@
+<header class="pages__brand">
+  <span class="pages__logo"><tx-mascot [size]="30" state="idle" [playful]="false" /></span>
+  <span class="pages__name">
+    <strong>tectra.Artboard</strong>
+    <small>UI kit <tx-tag value="Open source" severity="warn" size="small" /></small>
+  </span>
+</header>
+
+<nav class="pages__section" aria-label="Pages">
+  <h2 class="pages__title">Pages</h2>
+  @for (chapter of chapters; track chapter.id) {
+    <button
+      type="button"
+      class="pages__page"
+      [class.pages__page--active]="state.activeChapter() === chapter.id"
+      [attr.aria-current]="state.activeChapter() === chapter.id ? 'true' : null"
+      (click)="state.toChapter(chapter.id)"
+    >
+      <i class="pages__swatch" [style.background]="chapter.color"></i>
+      {{ chapter.label }}
+    </button>
+  }
+</nav>
+
+<section class="pages__section" aria-labelledby="layers-title">
+  <h2 class="pages__title" id="layers-title">Layers</h2>
+  <tx-tree
+    class="pages__tree"
+    [value]="nodes()"
+    selectionMode="single"
+    [selection]="selection()"
+    (selectionChange)="onSelect($event)"
+    [expandedKeys]="expanded()"
+    ariaLabel="Layers of this page"
+  />
+</section>

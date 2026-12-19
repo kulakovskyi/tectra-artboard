@@ -1,0 +1,9 @@
+{
+  "name": "artboard-pages-shared-editor",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/artboard-pages/shared/editor/src",
+  "prefix": "art",
+  "projectType": "library",
+  "tags": ["type:shared", "scope:artboard"],
+  "targets": {}
+}

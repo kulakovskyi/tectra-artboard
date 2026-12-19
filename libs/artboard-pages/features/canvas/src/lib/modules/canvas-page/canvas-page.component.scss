@@ -1,0 +1,20 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  perspective: 2200px;
+  perspective-origin: 50% 50%;
+}
+
+:host(.canvas--finale) .world {
+  opacity: 0;
+}
+
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transition: opacity 0.5s ease;
+  will-change: transform;
+}

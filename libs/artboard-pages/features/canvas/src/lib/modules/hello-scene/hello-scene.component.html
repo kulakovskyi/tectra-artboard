@@ -1,0 +1,66 @@
+<section class="hello" aria-labelledby="hello-title">
+  <nav class="hello__nav" artLayer="nav" aria-label="Site">
+    <span class="hello__wordmark">tectra</span>
+    <span class="hello__links">
+      <a class="hello__link" [href]="repositoryUrl" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="hello__link" [href]="docsUrl" target="_blank" rel="noopener">Docs ↗</a>
+    </span>
+  </nav>
+
+  <div class="hello__hero" artLayer="hero">
+    <span class="hello__ghost" aria-hidden="true">tectra</span>
+    <h1 class="hello__headline" id="hello-title" artLayer="headline">
+      <span class="hello__typed"
+        >{{ typed()[0] }}<br />{{ typed()[1] }}
+        @if (typing()) {
+          <i class="hello__caret"></i>
+        }
+      </span>
+    </h1>
+    <art-mascot-stage class="hello__spot" artLayer="mascot" />
+    <div class="hello__taste" [style.--t]="taste()">
+      <p class="hello__taste-line">Feeling right<br />isn't.</p>
+      <div class="hello__switch" artLayer="taste-switch">
+        <span class="hello__try" aria-hidden="true">Try me</span>
+        <tx-toggle-switch size="large" [ngModel]="state.tasteOn()" (ngModelChange)="setTaste($event)" ariaLabel="Taste on" />
+      </div>
+    </div>
+  </div>
+
+  <div class="hello__facts" artLayer="facts">
+    <div class="hello__ribbons" artLayer="ribbon" aria-hidden="true">
+      <div class="hello__ribbon hello__ribbon--ink">
+        <div class="hello__track">
+          @for (line of ribbonBottom; track $index) {
+            <span>{{ line }}</span><i>✎</i>
+          }
+        </div>
+      </div>
+      <div class="hello__ribbon hello__ribbon--accent">
+        <div class="hello__track hello__track--back">
+          @for (word of ribbonTop; track $index) {
+            <span>{{ word }}</span><i>✦</i>
+          }
+        </div>
+      </div>
+    </div>
+    <dl class="hello__numerals" artLayer="numerals">
+      @for (fact of facts(); track fact.label) {
+        <div class="hello__fact">
+          <dt class="hello__value">
+            {{ fact.shown }}<span class="hello__suffix">{{ fact.suffix }}</span>
+          </dt>
+          <dd class="hello__caption">{{ fact.label }}</dd>
+        </div>
+      }
+      <div class="hello__fact">
+        <dt class="hello__value">MIT<span class="hello__dot"></span></dt>
+        <dd class="hello__caption">Open source, free forever</dd>
+      </div>
+    </dl>
+    <div class="hello__band" artLayer="closing-band" [style.--t]="band()">
+      <p class="hello__band-line">This page is made of the kit.</p>
+      <p class="hello__band-line hello__band-line--accent">Yours can be too.</p>
+    </div>
+  </div>
+</section>

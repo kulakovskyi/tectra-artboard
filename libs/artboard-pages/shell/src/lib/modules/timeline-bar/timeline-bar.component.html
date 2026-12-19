@@ -1,0 +1,60 @@
+<div class="tl__ruler">
+  @for (chapter of chapters; track chapter.id) {
+    <button
+      type="button"
+      class="tl__chapter"
+      [class.tl__chapter--active]="state.activeChapter() === chapter.id"
+      (click)="state.toChapter(chapter.id)"
+    >
+      {{ chapter.index }} <span class="tl__name">{{ chapter.label }}</span>
+    </button>
+  }
+</div>
+<div class="tl__track" aria-hidden="true">
+  @for (tick of ticks; track tick) {
+    <i class="tl__tick" [class.tl__tick--major]="tick % 6 === 0"></i>
+  }
+</div>
+<tx-slider
+  class="tl__scrub"
+  [min]="0"
+  [max]="1000"
+  [ngModel]="scrub()"
+  (ngModelChange)="onScrub($event)"
+  valueTemplate="{value} ‰ of the story"
+  ariaLabel="Position in the story"
+/>
+<div class="tl__tools">
+  <div class="tl__group" role="toolbar" aria-label="Tools">
+    @for (item of tools; track item.id) {
+      <button
+        type="button"
+        class="tl__tool"
+        [class.tl__tool--active]="state.tool() === item.id"
+        [attr.aria-pressed]="state.tool() === item.id"
+        [txTooltip]="item.label + '  ' + item.key"
+        tooltipPlacement="top"
+        [attr.aria-label]="item.label"
+        (click)="state.setTool(item.id)"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path [attr.d]="glyphs[item.id]" /></svg>
+      </button>
+    }
+  </div>
+  <span class="tl__divider" aria-hidden="true"></span>
+  <button type="button" class="tl__play" [class.tl__play--on]="state.playing()" (click)="state.togglePlay()">
+    <span class="tl__ring" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="26" height="26">
+        <circle class="tl__ring-track" cx="12" cy="12" r="10" />
+        <circle class="tl__ring-fill" cx="12" cy="12" r="10" [style.stroke-dashoffset]="ring()" />
+        @if (state.playing()) {
+          <path class="tl__ring-icon" d="M9.5 8v8M14.5 8v8" />
+        } @else {
+          <path class="tl__ring-icon tl__ring-icon--play" d="M10 8.2v7.6l6-3.8Z" />
+        }
+      </svg>
+    </span>
+    {{ state.playing() ? 'Pause' : 'Play' }}
+    <span class="tl__percent">{{ percent() }}%</span>
+  </button>
+</div>

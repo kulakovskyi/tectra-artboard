@@ -1,0 +1,168 @@
+:host {
+  --cell-w: calc(100% / var(--cols));
+  --cell-h: 11rem;
+  position: relative;
+  display: block;
+  height: calc(var(--rows) * var(--cell-h));
+}
+
+:host([data-shape='pill']) {
+  --cell-h: 4.75rem;
+}
+
+.board__grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+  border-top: 1px solid var(--art-line);
+  border-left: 1px solid var(--art-line);
+}
+
+.board__cell {
+  border-right: 1px solid var(--art-line);
+  border-bottom: 1px solid var(--art-line);
+}
+
+:host([data-shape='pill']) .board__grid {
+  gap: 0.75rem;
+  border: 0;
+
+  .board__cell {
+    border: 1.5px dashed color-mix(in srgb, var(--art-select) 55%, transparent);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, currentColor 7%, transparent);
+  }
+}
+
+.sticker {
+  position: absolute;
+  top: calc(var(--row) * var(--cell-h) + 0.5rem);
+  left: calc(var(--col) * var(--cell-w) + 0.5rem);
+  display: grid;
+  align-content: space-between;
+  width: calc(var(--cell-w) - 1rem);
+  height: calc(var(--cell-h) - 1rem);
+  padding: 0.875rem 1rem;
+  border: 2.5px solid #1c1917;
+  border-radius: 1rem;
+  box-shadow: 0 6px 0 #1c1917;
+  opacity: 0;
+  transform: translate(calc(var(--fx) * 4), calc(var(--fy) * 3)) rotate(calc(var(--rot) * 6)) scale(1.25);
+  transition:
+    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease,
+    box-shadow 0.3s ease;
+  user-select: none;
+  touch-action: none;
+}
+
+.sticker--landed {
+  opacity: 1;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rot));
+}
+
+:host(.board--timed) .sticker--landed {
+  transition-delay: calc(0.35s + var(--n) * 0.22s);
+}
+
+.sticker--dragging {
+  z-index: 5;
+  box-shadow: 0 18px 30px -8px color-mix(in srgb, #000 40%, transparent);
+  transform: translate(var(--dx), var(--dy)) rotate(calc(var(--rot) * 0.3)) scale(1.06);
+  transition:
+    box-shadow 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.sticker__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.sticker__big {
+  font: 900 2.75rem/0.85 var(--art-display);
+  text-transform: uppercase;
+}
+
+.sticker__badge {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: #1c1917;
+  color: #fff;
+  font: 600 0.6875rem/1.5 var(--art-mono);
+}
+
+.sticker__title {
+  font: 700 1.125rem/1.05 var(--art-sans);
+  letter-spacing: -0.02em;
+}
+
+.sticker__sub {
+  font-size: 0.8125rem;
+  opacity: 0.78;
+}
+
+.sticker[data-shape='pill'] {
+  place-content: center;
+  place-items: center;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 color-mix(in srgb, #000 55%, transparent);
+}
+
+.sticker__word {
+  font: 900 2.25rem/1 var(--art-display);
+  text-box: trim-both cap alphabetic;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@container (max-width: 700px) {
+  :host {
+    --cell-h: 9rem;
+  }
+
+  .sticker {
+    overflow: hidden;
+    padding: 0.5rem 0.5rem 0.625rem;
+    border-width: 2px;
+    border-radius: 0.75rem;
+  }
+
+  .sticker__big {
+    font-size: 1.625rem;
+  }
+
+  .sticker__badge {
+    padding: 0 0.3125rem;
+    font-size: 0.5625rem;
+  }
+
+  .sticker__title {
+    overflow: hidden;
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sticker__sub {
+    display: none;
+  }
+
+  .sticker__word {
+    font-size: 1.25rem;
+  }
+
+  .sticker[data-shape='pill'] {
+    padding: 0 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker {
+    transition: opacity 0.3s ease;
+  }
+}

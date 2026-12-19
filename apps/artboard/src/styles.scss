@@ -1,0 +1,96 @@
+@property --reveal {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+
+:root {
+  --art-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --art-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --art-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --art-serif: 'Instrument Serif', Georgia, serif;
+  --art-hand: 'Caveat', 'Comic Sans MS', cursive;
+  --art-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --art-canvas: color-mix(in srgb, var(--tx-surface-ground) 70%, var(--tx-primary-100));
+  --art-paper: color-mix(in srgb, var(--tx-surface-card) 86%, var(--tx-primary-50));
+  --art-dot: color-mix(in srgb, var(--tx-text-primary) 16%, transparent);
+  --art-line: color-mix(in srgb, var(--tx-text-primary) 10%, transparent);
+  --art-line-strong: color-mix(in srgb, var(--tx-text-primary) 24%, transparent);
+  --art-hover: color-mix(in srgb, var(--tx-text-primary) 6%, transparent);
+}
+
+:root[data-tx-theme='dark'] {
+  --art-canvas: color-mix(in srgb, var(--tx-surface-ground) 82%, var(--tx-primary-900));
+  --art-paper: color-mix(in srgb, var(--tx-surface-card) 92%, var(--tx-primary-950));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --tx-font-family: var(--art-sans);
+  margin: 0;
+  background: var(--art-canvas);
+  color: var(--tx-text-primary);
+  font: 400 15px/1.55 var(--art-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--tx-primary-200);
+  color: var(--tx-primary-950);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.art-panel {
+  border: 1px solid var(--art-line);
+  border-radius: 0.875rem;
+  background: color-mix(in srgb, var(--tx-surface-card) 90%, transparent);
+  box-shadow: 0 0.75rem 2rem -1rem color-mix(in srgb, var(--tx-text-primary) 28%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.art-layer {
+  position: relative;
+}
+
+html.art-cursor,
+html.art-cursor * {
+  cursor: none !important;
+}
+
+html.art-cursor :is(input, textarea, [contenteditable]) {
+  cursor: text !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: art-reveal 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes art-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+  to {
+    clip-path: circle(150vmax at var(--reveal-x, 50%) var(--reveal-y, 50%));
+  }
+}

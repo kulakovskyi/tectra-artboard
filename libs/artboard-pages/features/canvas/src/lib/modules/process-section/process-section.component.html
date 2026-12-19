@@ -1,0 +1,37 @@
+<div class="process__stage">
+  <span class="process__overflow" aria-hidden="true">Overflow: horizontal ⇆</span>
+  <span class="process__ghost" aria-hidden="true">{{ steps[step()].ghost }}</span>
+  <div class="process__copy">
+    @for (item of steps; track item.label; let i = $index) {
+      <article class="process__step" [class.process__step--on]="step() === i" [attr.aria-hidden]="step() === i ? null : 'true'">
+        <h3 class="process__word">{{ item.word }}</h3>
+        <p class="process__tagline">{{ item.tagline }}</p>
+        <p class="process__text">{{ item.text }}</p>
+        <div class="process__tags">
+          @for (tag of item.tags; track tag) {
+            <span class="process__tag">{{ tag }}</span>
+          }
+        </div>
+      </article>
+    }
+  </div>
+  <canvas
+    class="process__canvas"
+    #canvas
+    role="img"
+    aria-label="A model made of small parts that rebuilds itself for every step"
+    (pointerdown)="hold(true)"
+    (pointerup)="hold(false)"
+    (pointerleave)="hold(false)"
+  ></canvas>
+  <i class="process__room" aria-hidden="true"></i>
+  <i class="process__shadow" aria-hidden="true"></i>
+</div>
+<div class="process__rail">
+  <ol class="process__labels">
+    @for (item of steps; track item.label; let i = $index) {
+      <li class="process__label" [class.process__label--on]="step() === i">{{ item.label }}</li>
+    }
+  </ol>
+  <span class="process__hint"><i></i> {{ hint }}</span>
+</div>

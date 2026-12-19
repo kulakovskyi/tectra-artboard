@@ -1,0 +1,12 @@
+<div class="editor__world" aria-hidden="true"></div>
+<div class="editor__grid" aria-hidden="true"></div>
+<main class="editor__stage" [class.editor__stage--panning]="panning()" [style.transform]="'translate(' + pan().x + 'px,' + pan().y + 'px)'">
+  <router-outlet />
+</main>
+<div class="editor__scroll" aria-hidden="true" [style.height]="scrollHeight()"></div>
+<art-pages-panel class="editor__panel editor__panel--left" />
+<art-inspector-panel class="editor__panel editor__panel--right" />
+<art-timeline-bar class="editor__timeline" />
+<art-pen-layer />
+<art-collab-cursor />
+<art-cursor-layer />

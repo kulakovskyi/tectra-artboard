@@ -1,0 +1,19 @@
+@for (item of principles; track item.title; let i = $index) {
+  <i class="slot" [style.--i]="i" aria-hidden="true"></i>
+}
+@for (item of principles; track item.title; let i = $index) {
+  <article
+    class="rule"
+    [class.rule--in]="arrived()[i]"
+    [style.--i]="i"
+    [style.--rot]="item.rotate + 'deg'"
+    [style.background]="item.fill"
+    [style.color]="item.ink"
+  >
+    <span class="rule__eyes" aria-hidden="true"><b></b><b></b></span>
+    <h3 class="rule__title">{{ item.title }}</h3>
+    <p class="rule__text">{{ item.text }}</p>
+    <span class="rule__legs" aria-hidden="true"><b></b><b></b></span>
+  </article>
+}
+<p class="rule__outro">That is what the kit believes. Next, say hello.</p>

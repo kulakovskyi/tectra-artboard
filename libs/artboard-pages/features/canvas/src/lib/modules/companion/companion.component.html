@@ -1,0 +1,4 @@
+<canvas class="companion__canvas" #canvas [width]="size" [height]="size"></canvas>
+@for (burst of bursts(); track burst.id) {
+  <tx-confetti class="companion__burst" [style.left.px]="burst.x" [style.top.px]="burst.y" />
+}

@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  transition: --reveal 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.split__line {
+  display: block;
+}
+
+.split__word {
+  display: inline-block;
+  margin-right: 0.22em;
+  white-space: nowrap;
+}
+
+.split__char {
+  --t: clamp(0, calc(var(--reveal) * 38 - var(--i) * 0.9), 1);
+  display: inline-block;
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 0.7em)) rotate(calc((1 - var(--t)) * 14deg));
+  transform-origin: 0 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split__char {
+    opacity: 1;
+    transform: none;
+  }
+}

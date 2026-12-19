@@ -1,0 +1,81 @@
+<section class="paper" aria-labelledby="paper-title">
+  <header class="paper__masthead" artLayer="masthead">
+    <span>Vol. 0.4 · No. 04</span>
+    <span>The tectra times — {{ date }}</span>
+    <span>Classified advertisements</span>
+  </header>
+
+  <div class="paper__front" artLayer="front-page" data-pin="paper" data-hold="1.8">
+    <div class="paper__column">
+      <h3 class="paper__section">Situations wanted</h3>
+      @for (item of wanted; track item.lead) {
+        <p class="paper__item">
+          <b>{{ item.lead }}</b> {{ item.text }}
+        </p>
+      }
+    </div>
+
+    <div class="paper__ad" artLayer="closing">
+      <span class="paper__note" aria-hidden="true">this one!</span>
+      <span class="paper__pill"><i></i> Open source, free forever</span>
+      <span class="paper__kicker">Notice to teams that care</span>
+      <h2 class="paper__title" id="paper-title">
+        Let's build something people <em><span>won't ignore.</span></em>
+      </h2>
+      <p class="paper__lead">Ninety components, three styles, light and dark — an Angular kit with taste, ready today.</p>
+      <p class="paper__byline">tectra · Angular UI kit · MIT · built in the open</p>
+      <a class="paper__cta" [href]="docsUrl" target="_blank" rel="noopener">Say hello <tx-icon name="arrow-right" /></a>
+      <p class="paper__apply">Apply within. Replies by star on GitHub.</p>
+      <span class="paper__stamp" [class.paper__stamp--on]="stamped()" aria-hidden="true">Shipped</span>
+      <svg class="paper__circle" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          d="M200 18c104-6 184 44 182 124 0 84-86 140-196 140C82 282 16 222 20 146 24 66 96 22 206 16c40-2 76 4 104 14"
+          pathLength="1"
+        />
+      </svg>
+    </div>
+
+    <div class="paper__column">
+      <h3 class="paper__section">Notices & personals</h3>
+      @for (item of notices; track item.lead) {
+        <p class="paper__item">
+          <b>{{ item.lead }}</b> {{ item.text }}
+        </p>
+      }
+    </div>
+  </div>
+
+  <div class="paper__slots">
+    <div class="paper__slot paper__slot--coupon" artLayer="install">
+      <span class="paper__slot-name">Coupon / Install</span>
+      <div class="walker walker--coupon" [class.walker--out]="walked()">
+        <i class="walker__eyes" aria-hidden="true"><b></b><b></b></i>
+        <div class="coupon">
+          <span class="coupon__scissors">✂ Clip this coupon</span>
+          <code class="coupon__command">{{ install }}</code>
+          <button type="button" class="coupon__copy" (click)="copy()">
+            <tx-icon [name]="copied() ? 'check' : 'copy'" /> {{ copied() ? 'Clipped' : 'Clip (copy)' }}
+          </button>
+          @for (burst of bursts(); track burst) {
+            <tx-confetti class="coupon__confetti" />
+          }
+        </div>
+        <i class="walker__legs" aria-hidden="true"><b></b><b></b></i>
+      </div>
+    </div>
+    <div class="paper__elsewhere" artLayer="links">
+      <span class="paper__label">Elsewhere:</span>
+      @for (link of links; track link.id; let i = $index) {
+        <span class="paper__slot paper__slot--link">
+          <a class="walker walker--link" [class.walker--out]="walked()" [style.--i]="i" [href]="link.href" target="_blank" rel="noopener">
+            <i class="walker__eyes" aria-hidden="true"><b></b><b></b></i>
+            <span class="walker__chip">{{ link.label }} <tx-icon name="arrow-up-right" /></span>
+            <i class="walker__legs" aria-hidden="true"><b></b><b></b></i>
+          </a>
+        </span>
+      }
+    </div>
+  </div>
+
+  <footer class="paper__footer">© 2026 tectra · Printed on recycled pixels · MIT</footer>
+</section>

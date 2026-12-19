@@ -1,0 +1,104 @@
+<section class="taste" aria-labelledby="taste-title">
+  <div class="taste__head">
+    <div class="taste__copy">
+      <span class="taste__kicker"><i></i> 03 — Taste</span>
+      <h2 class="taste__title" id="taste-title">
+        <art-split-text [lines]="['One kit.']" [reveal]="title()" />
+        <em class="taste__serif">any taste.</em>
+      </h2>
+      <p class="taste__lead">
+        Pick an accent, a style and a mode. The whole editor, panels included, is rebuilt from tokens — watch it ripple out from your click.
+      </p>
+      <p class="taste__count"><b>6</b> accents. <b>3</b> styles. <b>2</b> modes.</p>
+    </div>
+    <art-sticker-board
+      class="taste__stickers"
+      artLayer="stickers"
+      [stickers]="stickers"
+      [progress]="stickerProgress()"
+      [cols]="2"
+      [rows]="3"
+      timed
+    />
+  </div>
+
+  <div class="taste__grid">
+    <div class="taste__panel" artLayer="theme-panel">
+      <div class="taste__control">
+        <span class="taste__label" id="taste-accent">Accent</span>
+        <tx-color-swatches
+          [options]="accents"
+          [ngModel]="state.accent()"
+          (ngModelChange)="setAccent($event)"
+          size="large"
+          ariaLabelledBy="taste-accent"
+        />
+      </div>
+      <div class="taste__control">
+        <span class="taste__label">Style</span>
+        <tx-select-button [options]="styles" [value]="state.style()" (valueChange)="setStyle($event)" fluid [allowEmpty]="false" />
+      </div>
+      <div class="taste__control">
+        <span class="taste__label">Mode</span>
+        <tx-select-button [options]="modes" [value]="state.mode()" (valueChange)="setMode($event)" fluid [allowEmpty]="false" />
+      </div>
+      <tx-toggle-switch
+        label="Taste"
+        description="Turn it off to see the page without it"
+        [ngModel]="state.tasteOn()"
+        (ngModelChange)="setTaste($event)"
+      />
+    </div>
+
+    <div class="taste__fan" artLayer="fan" data-pin="fan" data-hold="1.2">
+      @for (card of cards; track card.id; let i = $index) {
+        <article
+          class="fan__card"
+          [style.--i]="i - 1"
+          [class.fan__card--lifted]="lifted() === card.id"
+          (mouseenter)="lifted.set(card.id)"
+          (mouseleave)="lifted.set(null)"
+        >
+          @switch (card.id) {
+            @case ('orders') {
+              <div class="fan__bar"><strong>Orders</strong><tx-tag value="Live" severity="success" rounded /></div>
+              <div class="fan__stats">
+                <div class="fan__stat"><span>Revenue</span><strong>$48.2k</strong></div>
+                <div class="fan__stat"><span>Return</span><strong>2.1%</strong></div>
+              </div>
+              <tx-progress-bar [value]="68" />
+              <div class="fan__actions">
+                <button txButton label="New order" size="small"></button>
+                <button txButton label="Export" size="small" outlined></button>
+              </div>
+            }
+            @case ('profile') {
+              <div class="fan__profile">
+                <tx-avatar name="Ada Brook" tone="orange" size="xlarge" />
+                <div><strong>Ada Brook</strong><span>Product designer</span></div>
+              </div>
+              <input txInput placeholder="Display name" aria-label="Display name" value="Ada" />
+              <tx-toggle-switch label="Public profile" [ngModel]="true" />
+              <button txButton label="Save changes" size="small" fluid></button>
+            }
+            @default {
+              <div class="fan__bar"><strong>Inbox</strong><tx-tag value="3 new" rounded /></div>
+              <p class="fan__bubble">Can we ship the new theme today?</p>
+              <p class="fan__bubble fan__bubble--mine">Already live. Try the dark mode.</p>
+              <input txInput placeholder="Write a reply…" aria-label="Reply" />
+            }
+          }
+        </article>
+      }
+    </div>
+  </div>
+
+  <div class="taste__process" artLayer="process">
+    <art-process-section [progress]="process()" data-pin="process" data-hold="5.5" />
+  </div>
+
+  <div class="taste__principles" artLayer="principles">
+    <span class="taste__kicker"><i></i> What it believes</span>
+    <art-principle-stack [progress]="principles()" data-pin="principles" data-hold="2.2" />
+  </div>
+</section>
